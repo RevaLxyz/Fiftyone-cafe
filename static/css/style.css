@@ -1,19 +1,26 @@
 /* ==========================================================================
    FiftyOne Cafe — Design System
-   Konsep: olive green + cream, display serif (Fraunces) + sans (Poppins),
-   tombol pill, aksen dotted, kartu rounded besar (mengikuti referensi).
+   Konsep: espresso roast + warm cream, display serif (Fraunces) + sans (Poppins),
+   tombol pill caramel, aksen dotted, kartu rounded besar.
    ========================================================================== */
 
 :root {
-  --cafe-green: #3f4e35;       /* olive green utama (hero, navbar) */
-  --cafe-green-dark: #2c3826;  /* hijau lebih gelap untuk depth */
-  --cafe-green-light: #5c6b4c; /* aksen hijau lebih terang */
-  --cafe-cream: #faf6ee;       /* background section terang */
-  --cafe-cream-soft: #f1ead9;  /* card / highlight background */
-  --cafe-tan: #cdb792;         /* tombol pill, aksen */
-  --cafe-tan-dark: #b39d76;
-  --cafe-text: #2b2920;
-  --cafe-text-soft: #5c5848;
+  --cafe-green: #4a3222;       /* espresso roast utama (hero) */
+  --cafe-green-dark: #2f1f14;  /* espresso gelap (navbar, footer, heading) */
+  --cafe-green-light: #704e36; /* aksen kopi lebih terang (badge) */
+  --cafe-about-bg: #2f1f14;    /* background section Tentang */
+  --cafe-cream: #faf5ee;       /* background section terang */
+  --cafe-cream-soft: #f0e7da;  /* card / highlight background */
+  --cafe-tan: #d4a373;         /* tombol pill, aksen caramel */
+  --cafe-tan-dark: #bc8a58;
+  --cafe-text: #2b2019;
+  --cafe-text-soft: #635144;
+  --cafe-hero-text: #faf4ec;
+  --cafe-hero-muted: #dfd0c1;
+  --cafe-shadow: rgba(47, 31, 20, 0.14);
+  --cafe-shadow-hover: rgba(47, 31, 20, 0.22);
+  --cafe-shadow-soft: rgba(47, 31, 20, 0.08);
+  --cafe-focus-ring: rgba(212, 163, 115, 0.32);
 }
 
 html, body {
@@ -40,10 +47,6 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
   padding-bottom: 14px;
 }
 
-.navbar-brand img {
-  border: 2px solid var(--cafe-tan);
-}
-
 .navbar-brand {
   font-size: 1.25rem;
   color: #fff !important;
@@ -51,7 +54,7 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
 
 .nav-link {
   font-weight: 500;
-  color: #ece6d8 !important;
+  color: var(--cafe-cream-soft) !important;
 }
 
 .nav-link:hover {
@@ -73,7 +76,7 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
   background-color: var(--cafe-tan-dark);
   color: var(--cafe-green-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(180, 150, 100, 0.35);
+  box-shadow: 0 8px 18px rgba(188, 138, 88, 0.35);
 }
 
 .btn-outline-light, .btn-outline-secondary, .btn-outline-dark, .btn-outline-danger {
@@ -88,7 +91,7 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
 .hero-section {
   background-color: var(--cafe-green);
   background-image: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.05), transparent 60%);
-  color: #f5f1e6;
+  color: var(--cafe-hero-text);
   padding: 90px 0 70px;
   position: relative;
   overflow: hidden;
@@ -102,7 +105,7 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
 }
 
 .hero-section .lead {
-  color: #d8d3c2;
+  color: var(--cafe-hero-muted);
   max-width: 480px;
 }
 
@@ -161,14 +164,14 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
   border: none;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(63, 78, 53, 0.12);
+  box-shadow: 0 6px 20px var(--cafe-shadow);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   background-color: #fff;
 }
 
 .card-product:hover {
   transform: translateY(-6px);
-  box-shadow: 0 14px 28px rgba(63, 78, 53, 0.2);
+  box-shadow: 0 14px 28px var(--cafe-shadow-hover);
 }
 
 .card-product .card-body {
@@ -183,7 +186,7 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
 .card {
   border: none;
   border-radius: 18px;
-  box-shadow: 0 4px 16px rgba(63, 78, 53, 0.08);
+  box-shadow: 0 4px 16px var(--cafe-shadow-soft);
 }
 
 .badge.bg-secondary {
@@ -194,8 +197,8 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
 
 /* ---------- About section ---------- */
 .about-section {
-  background-color: var(--cafe-green-dark);
-  color: #f1ead9;
+  background-color: var(--cafe-about-bg);
+  color: var(--cafe-cream-soft);
   border-radius: 36px;
   padding: 60px 0;
 }
@@ -212,7 +215,7 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
 /* ---------- Forms ---------- */
 .form-control:focus, .form-select:focus {
   border-color: var(--cafe-tan);
-  box-shadow: 0 0 0 0.2rem rgba(205, 183, 146, 0.3);
+  box-shadow: 0 0 0 0.2rem var(--cafe-focus-ring);
 }
 
 .password-field-wrapper {
@@ -238,7 +241,7 @@ h1, h2, h3, h4, .navbar-brand, .display-title {
 /* ---------- Footer ---------- */
 footer {
   background-color: var(--cafe-green-dark) !important;
-  color: #d8d3c2;
+  color: var(--cafe-hero-muted);
 }
 
 /* ---------- Status step circle (order tracking) ---------- */
@@ -306,10 +309,6 @@ footer {
 
   .navbar-brand {
     font-size: 1rem;
-  }
-
-  .navbar-brand img {
-    height: 32px;
   }
 
   .navbar-nav {
